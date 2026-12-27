@@ -1,11 +1,110 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
-</head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
-</body>
-</html>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><title>RYTHIX MUSIC</title>
+<style>
+:root{--bg:#080808;--panel:#141414;--glass:rgba(255,255,255,.075);--line:rgba(255,255,255,.11);--muted:#999;--white:#f7f7f7;--orange:#ff7a1a;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#38200f 0,transparent 35%),var(--bg);color:var(--white);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding-bottom:120px}
+button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-width:1100px;margin:auto;padding:20px 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.brand{font-size:23px;font-weight:950;letter-spacing:3px}.brand span{color:var(--orange)}.topright{display:flex;gap:9px}.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 35px #0005}
+.circle{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);font-size:18px}
+.greeting{color:var(--muted);font-size:13px}.hero{position:relative;overflow:hidden;border-radius:28px;padding:25px;min-height:210px;background:linear-gradient(115deg,#302015,#17110e 55%,#101010);border:1px solid #ffffff18;margin-bottom:28px}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-40px;top:-35px;background:radial-gradient(circle,#ff9b48 0,#e75d12 30%,#6b2a0b 65%,transparent 70%);filter:blur(2px);opacity:.8}
+.hero>*{position:relative;z-index:1}.eyebrow{color:#ffb27b;text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:800}.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.02;margin:12px 0;max-width:430px}.hero p{color:#d2c5bc;max-width:370px;font-size:13px}.primary{background:var(--orange);color:#140b05;border-radius:99px;padding:12px 19px;font-weight:850;margin-top:8px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:25px 0 13px}.sectionhead h2{font-size:18px;margin:0}.subtle{color:var(--muted);font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tile{min-width:0}.cover{aspect-ratio:1;border-radius:17px;background:linear-gradient(135deg,#383838,#151515);display:grid;place-items:center;font-size:42px;overflow:hidden;position:relative;border:1px solid #ffffff10}.cover.orange{background:linear-gradient(135deg,#ff9b45,#57240c)}.cover.purple{background:linear-gradient(135deg,#514078,#171326)}.cover.blue{background:linear-gradient(135deg,#28566a,#101b25)}.tile b{display:block;margin-top:9px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile small{color:var(--muted);font-size:11px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.quick button{padding:15px 8px;border-radius:17px;background:var(--glass);border:1px solid var(--line);text-align:center;font-size:12px}.quick i{display:block;font-style:normal;font-size:23px;margin-bottom:6px}
+.searchbox{display:flex;gap:9px;padding:12px 15px;border-radius:16px;margin:15px 0}.searchbox input{background:none;border:0;outline:0;color:white;width:100%}
+.tracklist{display:flex;flex-direction:column;gap:8px}.track{display:flex;align-items:center;gap:12px;padding:9px;border-radius:15px;background:#ffffff08}.art{width:48px;height:48px;flex:none;border-radius:12px;background:linear-gradient(135deg,#4b392d,#151515);display:grid;place-items:center;font-size:20px}.trackinfo{min-width:0;flex:1}.trackinfo b,.trackinfo small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trackinfo b{font-size:13px}.trackinfo small{color:var(--muted);font-size:11px;margin-top:4px}.track button{background:none;font-size:19px;padding:8px}
+.pages{display:none}.pages.active{display:block}.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:5px}.tab{white-space:nowrap;padding:9px 14px;border-radius:99px;background:#ffffff0c;border:1px solid var(--line);font-size:12px}.tab.active{background:var(--orange);color:#170b03;border-color:transparent;font-weight:800}
+.playerbar{position:fixed;z-index:20;bottom:76px;left:50%;transform:translateX(-50%);width:min(700px,calc(100% - 24px));padding:9px 13px;border-radius:18px;display:flex;align-items:center;gap:11px}.playerbar .art{width:42px;height:42px}.playerbar .trackinfo{flex:1}.playerbar button{background:none;font-size:19px}.dock{position:fixed;z-index:25;bottom:12px;left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 28px));display:flex;justify-content:space-around;padding:10px 8px;border-radius:24px}.dock button{background:none;color:#aaa;font-size:10px;display:grid;gap:4px;justify-items:center;min-width:50px}.dock button span{font-size:20px}.dock button.active{color:var(--orange)}
+.posterbox{padding:15px;border-radius:22px}.posterstage{width:100%;max-width:430px;margin:15px auto;aspect-ratio:4/5;border-radius:20px;overflow:hidden;position:relative;background:radial-gradient(circle at 70% 20%,#8a3c12,#21130e 45%,#080808 80%);border:1px solid #ffffff20}
+.posterstage canvas{width:100%;height:100%;display:block}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{padding:11px;border-radius:14px;background:#ffffff09;border:1px solid var(--line)}.field label{font-size:11px;color:var(--muted);display:block;margin-bottom:7px}.field input,.field select{width:100%;background:#171717;color:white;border:1px solid #ffffff20;border-radius:9px;padding:9px}
+.wide{grid-column:1/-1}.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.secondary{background:#ffffff12;border:1px solid var(--line);padding:10px 14px;border-radius:99px;font-size:12px}.notice{color:var(--muted);font-size:11px;line-height:1.5;margin-top:10px}
+.range{width:100%;accent-color:var(--orange)}.empty{text-align:center;color:var(--muted);padding:35px 10px}
+@media(max-width:600px){.app{padding:16px 14px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:repeat(4,1fr)}.hero{min-height:205px;padding:21px}.controls{grid-template-columns:1fr 1fr}.playerbar{bottom:78px}.dock{bottom:10px}}
+</style></head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">RYTH<span>IX</span></div><div class="topright"><button class="circle" aria-label="Cari" onclick="go('search')">⌕</button><button class="circle" aria-label="Profil" onclick="go('settings')">◉</button></div></header>
+<main>
+<section id="home" class="pages active">
+<div class="greeting">SELAMAT DATANG DI RYTHIX</div>
+<div class="hero"><div class="eyebrow">Your sound. Your universe.</div><h1>Feel every<br>frequency.</h1><p>Temukan musik, nikmati suara, dan buat karya visualmu sendiri.</p><button class="primary" onclick="go('search')">Temukan musik&nbsp; →</button></div>
+<div class="sectionhead"><h2>Akses cepat</h2><span class="subtle">RYTHIX</span></div>
+<div class="quick"><button onclick="go('search')"><i>⌕</i>Cari musik</button><button onclick="go('library')"><i>▤</i>Library</button><button onclick="go('radio')"><i>◉</i>Radio</button><button onclick="go('poster')"><i>✦</i>Poster 3D</button></div>
+<div class="sectionhead"><h2>Jelajahi musik</h2><span class="subtle">Pilihan untukmu</span></div>
+<div class="tiles">
+<div class="tile" onclick="searchPreset('lofi')"><div class="cover orange">☀</div><b>Lo-Fi Mood</b><small>Chill selection</small></div>
+<div class="tile" onclick="searchPreset('pop hits')"><div class="cover purple">◈</div><b>Pop Hits</b><small>Popular sounds</small></div>
+<div class="tile" onclick="searchPreset('electronic')"><div class="cover blue">⌁</div><b>Electronic</b><small>Feel the beat</small></div>
+<div class="tile" onclick="go('radio')"><div class="cover">♫</div><b>Radio Live</b><small>Stream stations</small></div>
+</div>
+<div class="sectionhead"><h2>Baru diputar</h2><span class="subtle" id="recentCount">0 lagu</span></div><div class="tracklist" id="recent"><div class="empty">Cari lagu untuk mulai mendengarkan.</div></div>
+</section>
+<section id="search" class="pages">
+<div class="sectionhead"><h2>Temukan musik</h2></div><div class="searchbox glass"><span>⌕</span><input id="query" placeholder="Cari judul lagu atau artis..." onkeydown="if(event.key==='Enter')searchMusic()"><button onclick="searchMusic()">Cari</button></div>
+<div class="tabs"><button class="tab active" onclick="setSearchMode('spotify',this)">Spotify Search</button><button class="tab" onclick="setSearchMode('youtube',this)">YouTube Search</button><button class="tab" onclick="setSearchMode('deezer',this)">Deezer</button></div>
+<p class="subtle" id="searchStatus">Hasil pencarian akan muncul di sini.</p><div id="results" class="tracklist"></div>
+</section>
+<section id="library" class="pages"><div class="sectionhead"><h2>Library</h2></div><div class="tabs"><button class="tab active">Favorit</button><button class="tab">Playlist</button><button class="tab">Album</button></div><div id="favorites" class="tracklist"><div class="empty">Lagu favorit yang kamu simpan akan muncul di sini.</div></div></section>
+<section id="radio" class="pages"><div class="sectionhead"><h2>Radio online</h2><span class="subtle">Live stations</span></div><div class="hero"><div class="eyebrow">Always in rhythm</div><h1>Radio<br>frequency.</h1><p>Putar stasiun radio online pilihan.</p></div><div id="stations" class="tracklist"><button class="secondary" onclick="loadRadio()">Muat stasiun radio</button></div></section>
+<section id="poster" class="pages"><div class="sectionhead"><h2>3D Music Poster</h2><span class="subtle">Poster Studio</span></div><div class="posterbox glass">
+<div class="eyebrow">Create your own visual</div><p class="subtle">Unggah foto, tambahkan sampai lima lagu, lalu ekspor poster.</p>
+<div class="posterstage"><canvas id="posterCanvas" width="800" height="1000"></canvas></div>
+<div class="controls">
+<div class="field wide"><label>Foto utama</label><input id="photoInput" type="file" accept="image/*"></div>
+<div class="field"><label>Nama artis / judul</label><input id="posterTitle" value="YOUR SOUND"></div>
+<div class="field"><label>Subjudul</label><input id="posterSub" value="RYTHIX MUSIC"></div>
+<div class="field"><label>Warna aksen</label><select id="posterColor"><option value="#ff7a1a">Orange</option><option value="#ffffff">White</option><option value="#a78bfa">Violet</option><option value="#54c7e8">Ice blue</option></select></div>
+<div class="field"><label>Efek glow</label><input id="glow" class="range" type="range" min="0" max="40" value="22"></div>
+<div class="field wide"><label>Daftar lagu (maksimal 5, satu lagu per baris)</label><textarea id="posterSongs" rows="4" style="width:100%;background:#171717;color:white;border:1px solid #ffffff20;border-radius:9px;padding:9px">01  Midnight City
+02  After Dark
+03  Alone</textarea></div>
+</div>
+<div class="btnrow"><button class="primary" onclick="drawPoster()">Perbarui poster</button><button class="secondary" onclick="downloadPoster()">Ekspor PNG</button><button class="secondary" onclick="resetPoster()">Reset</button></div>
+<p class="notice">Catatan: ekspor PNG bekerja di browser. Penghapusan background otomatis memerlukan model/API background-removal tambahan; versi ini menyediakan komposisi poster dan efek visual tanpa mengirim fotomu ke server.</p>
+</div></section>
+<section id="settings" class="pages"><div class="sectionhead"><h2>Pengaturan</h2></div><div class="tracklist">
+<div class="track"><div class="art">◖</div><div class="trackinfo"><b>Audio equalizer</b><small>Pengaturan tampilan equalizer</small></div><button onclick="alert('Equalizer lanjutan membutuhkan audio engine native pada versi APK.')">›</button></div>
+<div class="track"><div class="art">◐</div><div class="trackinfo"><b>Liquid Glass</b><small>Efek blur dan transparansi aktif</small></div><button onclick="document.body.classList.toggle('no-blur')">◉</button></div>
+<div class="track"><div class="art">⌁</div><div class="trackinfo"><b>Parallax motion</b><small>Efek gerak saat scroll</small></div><button onclick="alert('Parallax aktif pada halaman utama.')">◉</button></div>
+<div class="track"><div class="art">♫</div><div class="trackinfo"><b>Tentang RYTHIX</b><small>Music for every moment</small></div></div>
+</div></section>
+</main>
+</div>
+<div class="playerbar glass"><div class="art" id="playingArt">♫</div><div class="trackinfo"><b id="playingTitle">Belum ada lagu</b><small id="playingArtist">Pilih musik untuk diputar</small></div><button onclick="togglePlay()" id="playBtn">▶</button><button onclick="nextTrack()">»</button></div>
+<nav class="dock glass"><button class="active" onclick="go('home',this)"><span>⌂</span>Home</button><button onclick="go('search',this)"><span>⌕</span>Search</button><button onclick="go('library',this)"><span>▤</span>Library</button><button onclick="go('poster',this)"><span>✦</span>Poster</button><button onclick="go('settings',this)"><span>⚙</span>Setting</button></nav>
+<script>
+const API={spotify:'https://api.nexadev.my.id/api/spotifyplay?q=',youtube:'https://api.nexadev.my.id/api/ytplay?q=',deezer:'https://api.deezer.com/search?q='};
+let mode='spotify',current=null,queue=[],favorites=[],playing=false,audio=new Audio(),recent=[];
+function go(id,btn){document.querySelectorAll('.pages').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.dock button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else{let b=[...document.querySelectorAll('.dock button')].find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));if(b)b.classList.add('active')}window.scrollTo({top:0,behavior:'smooth'})}
+function setSearchMode(m,b){mode=m;document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+function searchPreset(q){go('search');document.getElementById('query').value=q;searchMusic()}
+function normalize(data){let arr=data?.result||data?.data||data?.tracks?.data||data?.items||data?.results||[];if(!Array.isArray(arr))arr=[arr];return arr.map(x=>({title:x.title||x.name||x.track_name||'Unknown track',artist:x.artist||x.artists?.[0]?.name||x.artist_name||x.author||'Unknown artist',cover:x.thumbnail||x.image||x.album?.cover_medium||x.cover||'',url:x.url||x.audio||x.download_url||x.link||x.preview||x.music||'',raw:x})).filter(x=>x.title)}
+async function searchMusic(){let q=document.getElementById('query').value.trim();if(!q)return;let box=document.getElementById('results'),status=document.getElementById('searchStatus');box.innerHTML='';status.textContent='Mencari "'+q+'"…';try{let url=mode==='deezer'?API.deezer+encodeURIComponent(q)+'&limit=15':API[mode]+encodeURIComponent(q);let r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);let data=await r.json();let items=normalize(data);if(!items.length)throw Error('Format respons API belum dikenali atau hasil kosong.');queue=items;status.textContent=items.length+' hasil ditemukan';items.forEach((t,i)=>box.appendChild(trackNode(t,i)))}catch(e){status.textContent='Tidak dapat memuat hasil: '+e.message+'. Coba mode lain atau periksa koneksi/API.'}}
+function trackNode(t,i){let row=document.createElement('div');row.className='track';row.innerHTML='<div class="art">♫</div><div class="trackinfo"><b></b><small></small></div><button title="Putar">▶</button><button title="Favorit">♡</button>';row.querySelector('b').textContent=t.title;row.querySelector('small').textContent=t.artist;row.children[2].onclick=()=>playTrack(t);row.children[3].onclick=()=>addFavorite(t);return row}
+function playTrack(t){current=t;playing=true;document.getElementById('playingTitle').textContent=t.title;document.getElementById('playingArtist').textContent=t.artist;document.getElementById('playBtn').textContent='Ⅱ';document.getElementById('playingArt').textContent='♫';if(t.url){audio.src=t.url;audio.play().catch(()=>alert('Sumber audio tidak bisa diputar langsung. API mungkin memberikan tautan halaman, bukan file audio.'))}else alert('API tidak memberikan URL audio langsung untuk lagu ini.');recent.unshift(t);recent=recent.slice(0,6);renderRecent()}
+function togglePlay(){if(!current)return;if(playing){audio.pause();playing=false;document.getElementById('playBtn').textContent='▶'}else{audio.play().catch(()=>{});playing=true;document.getElementById('playBtn').textContent='Ⅱ'}}
+function nextTrack(){if(!queue.length)return;let i=queue.findIndex(x=>x===current);playTrack(queue[(i+1)%queue.length])}
+audio.onended=()=>{playing=false;nextTrack()};
+function addFavorite(t){if(!favorites.some(x=>x.title===t.title&&x.artist===t.artist))favorites.push(t);let box=document.getElementById('favorites');box.innerHTML='';favorites.forEach((x,i)=>box.appendChild(trackNode(x,i)))}
+function renderRecent(){let box=document.getElementById('recent');box.innerHTML='';document.getElementById('recentCount').textContent=recent.length+' lagu';recent.forEach((x,i)=>box.appendChild(trackNode(x,i)))}
+async function loadRadio(){let box=document.getElementById('stations');box.innerHTML='<div class="empty">Memuat stasiun…</div>';try{let r=await fetch('https://de1.api.radio-browser.info/json/stations/bytag/lofi?limit=12');let d=await r.json();box.innerHTML='';d.forEach(s=>{let t={title:s.name,artist:s.country||'Online radio',url:s.url_resolved||s.url};box.appendChild(trackNode(t,0))})}catch(e){box.innerHTML='<div class="empty">Radio tidak tersedia. Periksa koneksi.</div>'}}
+let posterImage=null;const canvas=document.getElementById('posterCanvas'),ctx=canvas.getContext('2d');
+function drawPoster(){let w=canvas.width,h=canvas.height,accent=document.getElementById('posterColor').value,glow=+document.getElementById('glow').value;ctx.clearRect(0,0,w,h);let g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#42200f');g.addColorStop(.48,'#17100d');g.addColorStop(1,'#050505');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ctx.save();ctx.shadowColor=accent;ctx.shadowBlur=glow*2;ctx.fillStyle=accent+'35';ctx.beginPath();ctx.arc(620,230,170,0,Math.PI*2);ctx.fill();ctx.restore();
+if(posterImage){let iw=posterImage.width,ih=posterImage.height,scale=Math.max(520/iw,690/ih),dw=iw*scale,dh=ih*scale;ctx.save();ctx.globalAlpha=.78;ctx.drawImage(posterImage,(w-dw)/2,100+(h-dh)/2,dw,dh);ctx.restore()}
+ctx.fillStyle='#ffffff';ctx.font='900 34px Arial';ctx.fillText('RYTHIX',55,75);ctx.fillStyle=accent;ctx.font='800 17px Arial';ctx.fillText('MUSIC EXPERIENCE  /  001',57,110);
+ctx.fillStyle='#fff';ctx.font='900 68px Arial';wrapText(ctx,document.getElementById('posterTitle').value.toUpperCase(),55,700,690,75);
+ctx.fillStyle='#ddd';ctx.font='24px Arial';ctx.fillText(document.getElementById('posterSub').value.toUpperCase(),58,820);
+let songs=document.getElementById('posterSongs').value.split('\n').filter(Boolean).slice(0,5);ctx.font='20px Arial';ctx.fillStyle='#eee';songs.forEach((s,i)=>{ctx.fillText(s.trim(),60,875+i*28)});ctx.fillStyle=accent;ctx.fillRect(58,845,90,4);ctx.fillStyle='#aaa';ctx.font='14px Arial';ctx.fillText('LISTEN BEYOND LIMITS  •  RYTHIX',58,980)}
+function wrapText(c,text,x,y,maxWidth,lineHeight){let words=text.split(' '),line='';for(let n=0;n<words.length;n++){let test=line+words[n]+' ';if(c.measureText(test).width>maxWidth&&n>0){c.fillText(line,x,y);line=words[n]+' ';y+=lineHeight}else line=test}c.fillText(line,x,y)}
+function downloadPoster(){drawPoster();let a=document.createElement('a');a.download='RYTHIX-Music-Poster.png';a.href=canvas.toDataURL('image/png');a.click()}
+function resetPoster(){posterImage=null;document.getElementById('photoInput').value='';document.getElementById('posterTitle').value='YOUR SOUND';document.getElementById('posterSub').value='RYTHIX MUSIC';drawPoster()}
+document.getElementById('photoInput').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let img=new Image();img.onload=()=>{posterImage=img;drawPoster()};img.src=URL.createObjectURL(f)});
+['posterTitle','posterSub','posterSongs','posterColor','glow'].forEach(id=>document.getElementById(id).addEventListener('input',drawPoster));
+drawPoster();
+let lastY=0;window.addEventListener('scroll',()=>{let y=window.scrollY;document.querySelector('.hero')?.style.setProperty('transform',`translateY(${Math.min(y*.08,24)}px)`);lastY=y},{passive:true});
+</script></body></html>
